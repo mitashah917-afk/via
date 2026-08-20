@@ -2,79 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Via — Campus Navigation Redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
+  :root {
     --bg:#0B0B0D;
     --ink:#F3F2ED; --ink-dim:#98979E; --ink-faint:#5B5A61;
     --line:#232227; --surface:#17171A; --surface2:#1D1D20;
-    --fastest:#D8D8DE; --fastest-bg:#151517;
+    --fastest:#E7B85C; --fastest-bg:#211A0D;
     --fitness:#FF8A3D; --fitness-bg:#1D0F06;
     --scenic:#4ADE93; --scenic-bg:#08160F;
     --rain:#5FA8F5; --rain-bg:#080F1C;
     --fav:#C4685F;
     --radius-lg:24px; --radius-md:18px; --radius-sm:12px; --radius-pill:999px;
   }
-  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
-  body{
-    background:#000; min-height:100vh; display:flex; flex-direction:column; align-items:center;
-    padding:48px 16px 80px; font-family:'Inter',sans-serif;
+  
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #000;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
   }
-  .rig-label{color:#55555c; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:20px; font-family:'Plus Jakarta Sans',sans-serif;}
-  .device{
-    width:402px; height:874px; background:#000; border-radius:56px; padding:14px;
-    box-shadow:0 0 0 2px #1c1c1f, 0 40px 100px -20px rgba(0,0,0,.9);
-    position:relative; flex-shrink:0;
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px 80px;
   }
-  .screen-frame{ width:100%; height:100%; border-radius:44px; overflow:hidden; position:relative; background:var(--bg); }
-  .island{ position:absolute; top:14px; left:50%; transform:translateX(-50%); width:120px; height:34px; background:#000; border-radius:20px; z-index:60; pointer-events:none; }
-  .screen{ position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .25s ease; font-family:'Inter',sans-serif; color:var(--ink); overflow:hidden; }
-  .screen.active{opacity:1; pointer-events:auto;}
-  .scroll{position:absolute; inset:0; overflow-y:auto; scrollbar-width:none;}
-  .scroll::-webkit-scrollbar{display:none;}
-  h1,h2,h3,.disp{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; letter-spacing:-.01em;}
-  .eyebrow{font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint);}
-  button{font-family:inherit; border:none; background:none; cursor:pointer; color:inherit;}
-  input{font-family:inherit; border:none; background:none; color:var(--ink); outline:none; font-size:15px;}
-  input::placeholder{color:var(--ink-dim);}
-  .icon{display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;}
-  .btn-icon{width:40px; height:40px; border-radius:var(--radius-pill); background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
-  .cta{ height:56px; border-radius:var(--radius-pill); background:var(--ink); color:#0B0B0D; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
-  .cta:active{opacity:.85;}
-  .pad{padding-left:24px; padding-right:24px;}
-  .top{padding-top:80px;}
-  .dots{display:flex; gap:6px;}
-  .dot{width:6px; height:6px; border-radius:50%; background:var(--ink-faint);}
-  .dot.on{width:20px; background:var(--ink);}
-  .field{ height:56px; border-radius:var(--radius-pill); background:#18181B; border:1px solid var(--line); display:flex; align-items:center; gap:10px; padding:0 18px; color:var(--ink-dim); font-size:15px; }
-  .card{background:var(--surface); border-radius:var(--radius-md); border:1px solid var(--line);}
-  .jbtn{background:#161618; color:#a8a8ae; border:1px solid #232227; border-radius:999px; padding:8px 14px; font-size:12px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; cursor:pointer;}
-  .jbtn:hover{background:#1e1e21;}
 
-  .navbar{ position:absolute; left:0; right:0; bottom:0; height:88px; padding-bottom:20px; display:flex; align-items:center; justify-content:space-around; background:rgba(11,11,13,.92); backdrop-filter:blur(14px); border-top:1px solid var(--line); z-index:40; }
-  .navitem{ display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--ink-faint); font-size:11px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:6px 18px; }
-  .navitem.active{color:var(--ink);}
-  .with-nav{padding-bottom:96px;}
+  .rig-label {
+    color: #55555c;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
 
-  .catcard{ padding:16px 14px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; border-radius:var(--radius-md); border:1px solid var(--line); background:var(--surface); }
-  .catcard.on{border-color:var(--ink); background:#1c1c1f;}
-  .chip{ flex-shrink:0; display:flex; align-items:center; gap:6px; padding:10px 16px; border-radius:999px; font-size:13px; font-weight:700; font-family:'Plus Jakarta Sans',sans-serif; background:var(--surface); color:var(--ink-dim); border:1px solid var(--line); }
-  .chip.on{color:#0B0B0D; border-color:transparent;}
+  .device {
+    width: 402px;
+    height: 874px;
+    background: #000;
+    border-radius: 56px;
+    padding: 14px;
+    box-shadow: 0 0 0 2px #1c1c1f, 0 40px 100px -20px rgba(0,0,0,.9);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .screen-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+  }
+
+  /* Responsive Adjustments for Mobile Devices */
+  @media (max-width: 600px), (pointer: coarse) and (max-width: 900px) {
+    .rig-label { display: none; }
+    body { padding: 0; background: var(--bg); align-items: stretch; }
+    
+    .device {
+      width: 100vw;
+      height: 100vh;
+      height: 100svh;
+      height: 100dvh;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--bg);
+    }
+    
+    .screen-frame { border-radius: 0; }
+    .island { display: none; }
+    
+    .navbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: calc(72px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .with-nav {
+      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .top {
+      padding-top: max(24px, calc(env(safe-area-inset-top, 0px) + 16px)) !important;
+    }
+    
+    .sticky-bottom-action {
+      bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
+  .island {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  /* Screen and Native Scrolling System */
+  .screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+  }
+
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active { opacity: 1; pointer-events: auto; }
+
+  .scroll {
+    position: relative;
+    min-height: 100%;
+    width: 100%;
+    overflow: visible;
+  }
+
+  h1,h2,h3,.disp { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; letter-spacing:-.01em; }
+  .eyebrow { font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint); }
+  button { font-family:inherit; border:none; background:none; cursor:pointer; color:inherit; }
+  input { font-family:inherit; border:none; background:none; color:var(--ink); outline:none; font-size:15px; }
+  input::placeholder { color:var(--ink-dim); }
+  
+  .icon { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .btn-icon { width:40px; height:40px; border-radius:var(--radius-pill); background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .cta { height:56px; border-radius:var(--radius-pill); background:var(--ink); color:#0B0B0D; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; }
+  .cta:active { opacity:.85; }
+  
+  .pad { padding-left:24px; padding-right:24px; }
+  .top { padding-top:clamp(48px, 8vh, 72px); }
+  .dots { display:flex; gap:6px; }
+  .dot { width:6px; height:6px; border-radius:50%; background:var(--ink-faint); }
+  .dot.on { width:20px; background:var(--ink); }
+  .field { height:56px; border-radius:var(--radius-pill); background:#18181B; border:1px solid var(--line); display:flex; align-items:center; gap:10px; padding:0 18px; color:var(--ink-dim); font-size:15px; }
+  .card { background:var(--surface); border-radius:var(--radius-md); border:1px solid var(--line); }
+  
+  .jbtn { background:#161618; color:#a8a8ae; border:1px solid #232227; border-radius:999px; padding:8px 14px; font-size:12px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; cursor:pointer; }
+  .jbtn:hover { background:#1e1e21; }
+
+  .navbar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 80px; padding-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-around;
+    background: rgba(11,11,13,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); z-index: 40;
+  }
+  
+  .navitem { display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--ink-faint); font-size:11px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:6px 18px; }
+  .navitem.active { color:var(--ink); }
+  .with-nav { padding-bottom: 96px; }
+
+  .route-carousel {
+    position: relative; display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 2px 24px 16px 2px;
+  }
+  .route-carousel::-webkit-scrollbar { display:none; }
+  .route-card-slide { flex: 0 0 82%; scroll-snap-align: center; }
+
+  /* Map Container Fixes */
+  .map-root { height: 100%; position: relative; overflow: hidden; background: var(--bg); }
+  .map-canvas { position: absolute; inset: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  
+  .map-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+    background: rgba(23,23,26,.98); border: 1px solid var(--line); border-bottom: 0;
+    border-radius: 28px 28px 0 0; box-shadow: 0 -12px 32px rgba(0,0,0,.34);
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    transition: height .38s cubic-bezier(.22,.8,.28,1); touch-action: none; overflow: hidden;
+  }
+  .map-sheet.collapsed { height: min(205px, 30vh); }
+  .map-sheet.expanded { height: min(520px, 72vh); }
+  .map-sheet-handle { width: 42px; height: 4px; border-radius: 999px; background: #5B5A61; margin: 2px auto 15px; }
+
+  /* Floating Bottom Controls for Place Screen */
+  .sticky-bottom-action {
+    position: absolute; left: 0; right: 0; bottom: 80px;
+    padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(0deg, var(--bg) 75%, transparent);
+    z-index: 20;
+  }
 </style>
 </head>
 <body>
-<div class="rig-label">Via — campus navigation, redesign · iPhone 16 Pro · tap through</div>
+
+<div class="rig-label">Via — campus navigation, redesign · Responsive Device</div>
+
 <div class="device">
   <div class="screen-frame" id="frame">
     <div class="island"></div>
 
     <!-- SPLASH -->
     <div class="screen active" data-screen="splash">
-      <div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+      <div style="min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:24px;">
         <svg width="52" height="52" viewBox="0 0 24 24" fill="none"><path d="M4 19C7 19 7 14 10 14C13 14 13 9 16 9C18 9 19 7.5 19 5.5" stroke="#F3F2ED" stroke-width="1.8" stroke-linecap="round"/><circle cx="4" cy="19" r="2" fill="#F3F2ED"/><circle cx="20" cy="5" r="2" fill="#FF8A3D"/></svg>
         <div style="text-align:center;">
           <div class="disp" style="font-size:30px; color:var(--ink);">Via</div>
@@ -85,68 +234,74 @@
 
     <!-- ONBOARDING 1 -->
     <div class="screen" data-screen="onb1">
-      <div class="pad top" style="height:100%; display:flex; flex-direction:column;">
-        <div style="display:flex; justify-content:flex-end;">
-          <button onclick="navTab('welcome')" style="font-size:13px; color:var(--ink-dim); font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:10px 4px;">Skip</button>
-        </div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;">
-          <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
-            <circle cx="70" cy="70" r="68" stroke="#232227" stroke-width="1.5"/>
-            <path d="M30 95C45 95 45 75 60 75C75 75 75 50 95 50" stroke="#FF8A3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
-            <circle cx="30" cy="95" r="5" fill="#4ADE93"/>
-            <circle cx="95" cy="50" r="5" fill="#E24B4A"/>
-          </svg>
-          <div style="text-align:center; max-width:280px;">
-            <div class="disp" style="font-size:26px; line-height:1.25;">Find your way around campus.</div>
-            <div style="font-size:14px; color:var(--ink-dim); margin-top:10px; line-height:1.5;">Every building, café and shortcut, mapped for how you move.</div>
+      <div class="scroll">
+        <div class="pad top" style="min-height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:flex-end;">
+            <button onclick="navTab('welcome')" style="font-size:13px; color:var(--ink-dim); font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:10px 4px;">Skip</button>
           </div>
-        </div>
-        <div style="padding-bottom:48px; display:flex; flex-direction:column; gap:24px; align-items:center;">
-          <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
-          <button class="cta" onclick="navTab('onb2')">Continue</button>
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:24px 0; margin:auto 0;">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+              <circle cx="70" cy="70" r="68" stroke="#232227" stroke-width="1.5"/>
+              <path d="M30 95C45 95 45 75 60 75C75 75 75 50 95 50" stroke="#FF8A3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+              <circle cx="30" cy="95" r="5" fill="#4ADE93"/>
+              <circle cx="95" cy="50" r="5" fill="#E24B4A"/>
+            </svg>
+            <div style="text-align:center; max-width:280px;">
+              <div class="disp" style="font-size:26px; line-height:1.25;">Find your way around campus.</div>
+              <div style="font-size:14px; color:var(--ink-dim); margin-top:10px; line-height:1.5;">Every building, café and shortcut, mapped for how you move.</div>
+            </div>
+          </div>
+          <div style="padding-bottom:32px; display:flex; flex-direction:column; gap:24px; align-items:center;">
+            <div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+            <button class="cta" onclick="navTab('onb2')">Continue</button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- ONBOARDING 2 -->
     <div class="screen" data-screen="onb2">
-      <div class="pad top" style="height:100%; display:flex; flex-direction:column;">
-        <div style="display:flex; justify-content:flex-end;">
-          <button onclick="navTab('welcome')" style="font-size:13px; color:var(--ink-dim); font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:10px 4px;">Skip</button>
-        </div>
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:26px;">
-          <div style="text-align:center; max-width:300px; margin:0 auto;">
-            <div class="disp" style="font-size:26px; line-height:1.25;">Choose how you want to walk.</div>
-            <div style="font-size:14px; color:var(--ink-dim); margin-top:10px;">Four ways to get there. Pick one every time.</div>
+      <div class="scroll">
+        <div class="pad top" style="min-height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:flex-end;">
+            <button onclick="navTab('welcome')" style="font-size:13px; color:var(--ink-dim); font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; padding:10px 4px;">Skip</button>
           </div>
-          <div id="onb2Grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
-        </div>
-        <div style="padding-bottom:48px; display:flex; flex-direction:column; gap:24px; align-items:center;">
-          <div class="dots"><span class="dot"></span><span class="dot on"></span><span class="dot"></span></div>
-          <button class="cta" onclick="navTab('onb3')">Continue</button>
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:24px; padding:24px 0; margin:auto 0;">
+            <div style="text-align:center; max-width:300px; margin:0 auto;">
+              <div class="disp" style="font-size:26px; line-height:1.25;">Choose how you want to walk.</div>
+              <div style="font-size:14px; color:var(--ink-dim); margin-top:10px;">Four ways to get there. Pick one every time.</div>
+            </div>
+            <div id="onb2Grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
+          </div>
+          <div style="padding-bottom:32px; display:flex; flex-direction:column; gap:24px; align-items:center;">
+            <div class="dots"><span class="dot"></span><span class="dot on"></span><span class="dot"></span></div>
+            <button class="cta" onclick="navTab('onb3')">Continue</button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- ONBOARDING 3 -->
     <div class="screen" data-screen="onb3">
-      <div class="pad top" style="height:100%; display:flex; flex-direction:column;">
-        <div style="height:40px;"></div>
-        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;">
-          <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
-            <circle cx="70" cy="70" r="68" stroke="#232227" stroke-width="1.5"/>
-            <path d="M40 40L70 70L40 100" stroke="#4ADE93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M70 70L100 55" stroke="#5FA8F5" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="70" cy="70" r="5" fill="#F3F2ED"/>
-          </svg>
-          <div style="text-align:center; max-width:280px;">
-            <div class="disp" style="font-size:26px; line-height:1.25;">Make every walk your own.</div>
-            <div style="font-size:14px; color:var(--ink-dim); margin-top:10px; line-height:1.5;">Same destination, different journey. Every time you head out.</div>
+      <div class="scroll">
+        <div class="pad top" style="min-height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="height:20px;"></div>
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:24px 0; margin:auto 0;">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+              <circle cx="70" cy="70" r="68" stroke="#232227" stroke-width="1.5"/>
+              <path d="M40 40L70 70L40 100" stroke="#4ADE93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M70 70L100 55" stroke="#5FA8F5" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="70" cy="70" r="5" fill="#F3F2ED"/>
+            </svg>
+            <div style="text-align:center; max-width:280px;">
+              <div class="disp" style="font-size:26px; line-height:1.25;">Make every walk your own.</div>
+              <div style="font-size:14px; color:var(--ink-dim); margin-top:10px; line-height:1.5;">Same destination, different journey. Every time you head out.</div>
+            </div>
           </div>
-        </div>
-        <div style="padding-bottom:48px; display:flex; flex-direction:column; gap:24px; align-items:center;">
-          <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot on"></span></div>
-          <button class="cta" onclick="navTab('welcome')">Get started</button>
+          <div style="padding-bottom:32px; display:flex; flex-direction:column; gap:24px; align-items:center;">
+            <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot on"></span></div>
+            <button class="cta" onclick="navTab('welcome')">Get started</button>
+          </div>
         </div>
       </div>
     </div>
@@ -154,10 +309,10 @@
     <!-- WELCOME -->
     <div class="screen" data-screen="welcome">
       <div class="scroll">
-        <div class="pad" style="min-height:100%; padding-top:80px; padding-bottom:48px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="pad top" style="min-height:100%; padding-bottom:48px; display:flex; flex-direction:column; justify-content:center;">
           <div>
             <div class="disp" style="font-size:28px; line-height:1.2;">Welcome to your campus.</div>
-            <div style="font-size:14px; color:var(--ink-dim); margin-top:8px; margin-bottom:28px;">Choose a route that fits your day.</div>
+            <div style="font-size:14px; color:var(--ink-dim); margin-top:8px; margin-bottom:28px;">Get there your way.</div>
             <div id="welcomeRoutes" style="display:flex; flex-direction:column; gap:12px;"></div>
             <button class="cta" style="margin-top:28px;" onclick="navTab('whereto')">Let's go</button>
           </div>
@@ -233,30 +388,35 @@
     <div class="screen" data-screen="place">
       <div class="scroll">
         <div style="height:220px; position:relative;" id="placeHero">
-          <button class="btn-icon" style="position:absolute; top:56px; left:24px; background:rgba(0,0,0,.4); z-index:5;" onclick="goBack()" id="placeBackBtn"></button>
+          <button class="btn-icon" style="position:absolute; top:24px; left:24px; background:rgba(0,0,0,.4); z-index:5;" onclick="goBack()" id="placeBackBtn"></button>
         </div>
-        <div class="pad" style="padding-top:24px; padding-bottom:120px;" id="placeBody"></div>
+        <div class="pad" style="padding-top:24px; padding-bottom:160px;" id="placeBody"></div>
       </div>
-      <div style="position:absolute; left:0; right:0; bottom:88px; padding:16px 24px 20px; background:linear-gradient(0deg,var(--bg) 65%,transparent);">
+      <div class="sticky-bottom-action">
         <button class="cta" onclick="go('routes')">Pick a route</button>
-        <div style="text-align:center; font-size:12px; color:var(--ink-faint); margin-top:10px;">4 ways to get there</div>
+        <div style="text-align:center; font-size:12px; color:var(--ink-faint); margin-top:8px;">4 ways to get there</div>
       </div>
       <div id="navPlace"></div>
     </div>
 
     <!-- ROUTE SELECTION -->
     <div class="screen" data-screen="routes">
-      <div class="pad top with-nav" style="height:100%; display:flex; flex-direction:column;">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
-          <button class="btn-icon" onclick="goBack()" id="routesBackBtn"></button>
-          <div class="eyebrow" id="routesEyebrow">Navigating to —</div>
-        </div>
-        <div class="disp" style="font-size:24px; margin-top:10px; margin-bottom:18px;">How would you like to go?</div>
-        <div id="chipRow" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:20px;"></div>
-        <div id="routeCard"></div>
-        <div style="flex:1;"></div>
-        <div style="padding-bottom:16px;">
-          <button class="cta" onclick="go('map')">Let's go</button>
+      <div class="scroll">
+        <div class="pad top with-nav" style="min-height:100%; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+            <button class="btn-icon" onclick="goBack()" id="routesBackBtn"></button>
+            <div class="eyebrow" id="routesEyebrow">Navigating to —</div>
+          </div>
+          <div class="disp" style="font-size:24px; margin-top:10px; margin-bottom:18px;">How would you like to go?</div>
+          <div id="chipRow" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:16px;"></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:12px; color:var(--ink-dim);">Swipe to explore routes</span>
+            <span id="routeIndicator" style="font-size:12px; color:var(--ink-faint); font-weight:600; font-family:'Plus Jakarta Sans',sans-serif;"></span>
+          </div>
+          <div id="routeCarousel" class="route-carousel"></div>
+          <div style="margin-top:auto; padding:16px 0;">
+            <button class="cta" id="letsGoBtn" onclick="go('map')">Let's go</button>
+          </div>
         </div>
       </div>
       <div id="navRoutes"></div>
@@ -264,10 +424,11 @@
 
     <!-- MAP / NAVIGATION -->
     <div class="screen" data-screen="map">
-      <div id="mapRoot" style="height:100%; display:flex; flex-direction:column;">
-        <div style="height:290px; position:relative; overflow:hidden;" id="mapCanvas"></div>
-        <div class="scroll" style="position:relative; flex:1;">
-          <div class="pad with-nav" style="padding-top:20px;" id="mapDetails"></div>
+      <div id="mapRoot" class="map-root">
+        <div id="mapCanvas" class="map-canvas"></div>
+        <div id="mapSheet" class="map-sheet collapsed">
+          <div class="map-sheet-handle"></div>
+          <div id="mapSheetContent"></div>
         </div>
       </div>
       <div id="navMap"></div>
@@ -275,22 +436,23 @@
 
     <!-- EXPLORE -->
     <div class="screen" data-screen="explore">
-      <div class="pad top with-nav" style="height:100%; display:flex; flex-direction:column;">
-        <div class="eyebrow">Explore</div>
-        <div class="disp" style="font-size:26px; margin-top:4px; margin-bottom:8px;">See campus differently.</div>
-        <div style="font-size:14px; color:var(--ink-dim); margin-bottom:28px; line-height:1.5;">Point your camera around and Via will label what's nearby.</div>
-        <div class="card" style="padding:28px 22px; display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center;">
-          <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
-            <circle cx="44" cy="44" r="42" fill="#151517"/>
-            <rect x="24" y="32" width="40" height="28" rx="6" stroke="#5FA8F5" stroke-width="2"/>
-            <path d="M32 32l3-6h18l3 6" stroke="#5FA8F5" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="44" cy="46" r="8" stroke="#5FA8F5" stroke-width="2"/>
-            <circle cx="44" cy="46" r="2.5" fill="#5FA8F5"/>
-          </svg>
-          <div style="font-size:14px; color:var(--ink-dim); line-height:1.5;">Aim at a building to see its name, hours and the fastest way in.</div>
-          <button class="cta" style="background:var(--rain); color:#080F1C;" onclick="go('ar')">AR Explore</button>
+      <div class="scroll">
+        <div class="pad top with-nav" style="min-height:100%; display:flex; flex-direction:column;">
+          <div class="eyebrow">Explore</div>
+          <div class="disp" style="font-size:26px; margin-top:4px; margin-bottom:8px;">See campus differently.</div>
+          <div style="font-size:14px; color:var(--ink-dim); margin-bottom:28px; line-height:1.5;">Point your camera around and Via will label what's nearby.</div>
+          <div class="card" style="padding:28px 22px; display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center;">
+            <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+              <circle cx="44" cy="44" r="42" fill="#151517"/>
+              <rect x="24" y="32" width="40" height="28" rx="6" stroke="#5FA8F5" stroke-width="2"/>
+              <path d="M32 32l3-6h18l3 6" stroke="#5FA8F5" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="44" cy="46" r="8" stroke="#5FA8F5" stroke-width="2"/>
+              <circle cx="44" cy="46" r="2.5" fill="#5FA8F5"/>
+            </svg>
+            <div style="font-size:14px; color:var(--ink-dim); line-height:1.5;">Aim at a building to see its name, hours and the fastest way in.</div>
+            <button class="cta" style="background:var(--rain); color:#080F1C;" onclick="go('ar')">AR Explore</button>
+          </div>
         </div>
-        <div style="flex:1;"></div>
       </div>
       <div id="navExplore"></div>
     </div>
@@ -298,8 +460,8 @@
     <!-- AR EXPERIENCE -->
     <div class="screen" data-screen="ar">
       <div style="height:100%; background:linear-gradient(180deg,#0b1420,#050608); position:relative;">
-        <button class="btn-icon" style="position:absolute; top:56px; left:24px; background:rgba(0,0,0,.4); z-index:5;" onclick="goBack()"><span class="icon" id="arBackIcon"></span></button>
-        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;">
+        <button class="btn-icon" style="position:absolute; top:24px; left:24px; background:rgba(0,0,0,.4); z-index:5;" onclick="goBack()"><span class="icon" id="arBackIcon"></span></button>
+        <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:24px;">
           <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
             <rect x="10" y="10" width="100" height="100" rx="20" stroke="#5FA8F5" stroke-width="1.5" stroke-dasharray="4 8"/>
             <circle cx="60" cy="60" r="26" stroke="#5FA8F5" stroke-width="2"/>
@@ -340,7 +502,7 @@
           <div id="profileRoutes" style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;"></div>
 
           <div class="eyebrow" style="margin-bottom:12px;">Route preference</div>
-          <div class="card" style="padding:16px; margin-bottom:24px; display:flex; align-items:center; justify-content:between; gap:10px;">
+          <div class="card" style="padding:16px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
             <span style="color:var(--scenic);" id="profilePrefIcon"></span>
             <div style="flex:1;"><div style="font-size:14px; font-weight:600;">Scenic, by default</div><div style="font-size:12px; color:var(--ink-faint); margin-top:2px;">Used most often this month</div></div>
           </div>
@@ -382,381 +544,51 @@ const ICON = {
   bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
   flame:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2c1 3-2 4-2 7a4 4 0 008 0c0-1-1-2-1-2 1 4-1 5-1 5a6 6 0 01-12 0c0-4 3-5 4-8 0 2 1 2 2 2s2-2 2-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
   leaf:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 19C5 10 12 4 20 4c0 8-6 15-15 15z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 19c3-5 6-8 12-12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  umbrella:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0116 0z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12v7a2 2 0 01-4 0M12 3v1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
-  food:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3v7a2 2 0 002 2v9M6 3v7M9 3v9M17 3c-2 0-3 2-3 5s1 4 3 4v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  cafe:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9h1.5a2.5 2.5 0 010 5H17M7 3.5c0 1-1 1-1 2M11 3.5c0 1-1 1-1 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
-  book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 15.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15.5A2.5 2.5 0 006.5 18H20" stroke="currentColor" stroke-width="1.6"/></svg>',
-  trophy:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 01-10 0z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 5H4v2a3 3 0 003 3M17 5h3v2a3 3 0 01-3 3M10 15v3H8v2h8v-2h-2v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  tree:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l5 7h-3l4 6h-4v5h-4v-5H6l4-6H7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-  ticket:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
-  building:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 21V5l7-2 7 2v16M9 21v-5h6v5M9 9h.01M9 13h.01M15 9h.01M15 13h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  bag:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l1 12H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.6"/></svg>',
-  play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>',
-  home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-  compass:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M15 9l-2 6-4 2 2-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-  user:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c1.5-4 4-6 7.5-6s6 2 7.5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  user:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 };
 
-const ROUTES = {
-  fastest:{label:'Fastest', tagline:'No detours.', accent:'var(--fastest)', bg:'var(--fastest-bg)', icon:ICON.bolt,
-    blurb:'Get there quickly.', eta:'12 min', dist:'0.8 km', steps:'~1,600', pct:20, song:'Illahi — Pritam',
-    note:'Quickest path across campus. No stops, no detours.'},
-  fitness:{label:'Fitness', tagline:'Got steps to hit?', accent:'var(--fitness)', bg:'var(--fitness-bg)', icon:ICON.flame,
-    blurb:'Take the longer route and get your steps in.', eta:'38 min', dist:'2.4 km', steps:'~5,000', pct:100, song:'Bhaag Milkha — Jiya Re',
-    items:[['Hatti Kaapi','200 m ahead'],['Fuel Fresh','700 m ahead'],['Campus Mart','1.2 km ahead']], listTitle:'Healthy spots on route', progress:{now:3246,goal:10000}},
-  scenic:{label:'Scenic', tagline:'Take the pretty way.', accent:'var(--scenic)', bg:'var(--scenic-bg)', icon:ICON.leaf,
-    blurb:'Take the beautiful way.', eta:'25 min', dist:'1.6 km', steps:'~3,400', pct:45, song:'Safarnama — Arijit Singh',
-    items:[['Morning Glory','300 m · new'],['Banana Produce','600 m ahead'],['Medicinal Garden','1.0 km ahead']], listTitle:'Nature sightings'},
-  rain:{label:'Rain safe', tagline:'Stay dry.', accent:'var(--rain)', bg:'var(--rain-bg)', icon:ICON.umbrella,
-    blurb:'Stay sheltered when it rains.', eta:'18 min', dist:'1.1 km', steps:'~2,300', pct:30, song:'Lag Ja Gale — Lata Mangeshkar',
-    items:[['Arena','200 m ahead'],['AB1 entrance','500 m ahead'],['MIT Canteen','900 m ahead']], listTitle:'Shelters ahead', haptic:true}
-};
+let screenHistory = ['splash'];
 
-const CATEGORIES = [
-  {id:'food', label:'Food', icon:ICON.food},
-  {id:'cafes', label:'Cafés', icon:ICON.cafe},
-  {id:'study', label:'Study', icon:ICON.book},
-  {id:'sports', label:'Sports', icon:ICON.trophy},
-  {id:'nature', label:'Nature', icon:ICON.tree},
-  {id:'events', label:'Events', icon:ICON.ticket},
-  {id:'buildings', label:'Buildings', icon:ICON.building},
-  {id:'shopping', label:'Shopping', icon:ICON.bag}
-];
-
-const PLACES = {
-  library:{name:'Library', category:'study', catLabel:'Academic building', dist:'450 m', time:'6 min', rating:4.7, open:'Open · closes 10 pm', tags:['quiet floors','group rooms'], about:'The main academic library. Six floors, with the top two reserved for silent study.', location:'Academic block, north side'},
-  ab1:{name:'AB1', category:'buildings', catLabel:'Academic building', dist:'200 m', time:'3 min', rating:null, open:'Open · 8 am–8 pm', tags:['lecture halls'], about:'First-year lecture halls and the main academic office.', location:'Central academic cluster'},
-  ab5:{name:'AB5', category:'buildings', catLabel:'Academic building', dist:'340 m', time:'5 min', rating:null, open:'Open · 8 am–8 pm', tags:['studios'], about:'Design studios and critique spaces for upper-year students.', location:'Central academic cluster'},
-  srishti:{name:'Srishti Institute', category:'buildings', catLabel:'Academic building', dist:'620 m', time:'8 min', rating:null, open:'Open · 9 am–6 pm', tags:['exhibitions'], about:'Hosts visiting exhibitions and the design archive on the ground floor.', location:'East campus'},
-  sheru:{name:'Sheru Circle', category:'buildings', catLabel:'Landmark', dist:'600 m', time:'8 min', rating:4.6, open:null, tags:['meeting point','photo spot'], about:'The campus\'s unofficial meeting point — most students give directions relative to it.', location:'Centre of campus'},
-  yippe:{name:'Yippe Café', category:'food', catLabel:'Food court', dist:'1.8 km', time:'22 min', rating:4.5, open:'Open now', tags:['local favourite','worth the walk'], about:'A campus staple for a quick bite between classes. Busiest around lunch.', location:'Admin building, ground floor'},
-  hatti:{name:'Hatti Kaapi', category:'cafes', catLabel:'Coffee stop', dist:'900 m', time:'11 min', rating:4.4, open:'Open now', tags:['filter coffee'], about:'Fast filter coffee, standing counter only. Good for a five-minute stop.', location:'Near AB1'},
-  fuelfresh:{name:'Fuel Fresh', category:'food', catLabel:'Juice & smoothies', dist:'1.1 km', time:'14 min', rating:4.3, open:'Open now', tags:['post-workout'], about:'Fresh juices and protein smoothies, popular after Arena sessions.', location:'Near the Arena'},
-  campusmart:{name:'Campus Mart', category:'shopping', catLabel:'Convenience store', dist:'1.4 km', time:'17 min', rating:4.1, open:'Open · 8 am–11 pm', tags:['stationery','snacks'], about:'Stationery, snacks and printouts. The only late-night option on campus.', location:'West gate'},
-  morningglory:{name:'Morning Glory', category:'nature', catLabel:'Garden spot', dist:'700 m', time:'9 min', rating:null, open:null, tags:['new bloom'], about:'A small flowering patch that comes alive at the start of the season.', location:'Along the scenic path'},
-  bananaproduce:{name:'Banana Produce', category:'food', catLabel:'Fruit stall', dist:'1.0 km', time:'13 min', rating:4.2, open:'Open now', tags:['fresh fruit'], about:'A student-run fruit stall, cash only, usually gone by evening.', location:'Along the scenic path'},
-  medgarden:{name:'Medicinal Garden', category:'nature', catLabel:'Botanical garden', dist:'1.3 km', time:'16 min', rating:null, open:null, tags:['quiet','shaded'], about:'A small botanical garden maintained by the life sciences department.', location:'South campus'},
-  arena:{name:'Arena', category:'sports', catLabel:'Sports ground', dist:'850 m', time:'10 min', rating:4.5, open:'Open · 6 am–9 pm', tags:['courts','track'], about:'Multi-purpose sports ground with courts, a track and shelter from rain.', location:'South-east campus'},
-  mitcanteen:{name:'MIT Canteen', category:'food', catLabel:'Canteen', dist:'1.6 km', time:'19 min', rating:4.0, open:'Open now', tags:['thali','sheltered'], about:'The largest canteen on campus, fully covered — a reliable stop in the rain.', location:'Near the Arena'},
-  openmic:{name:'Open Mic Night', category:'events', catLabel:'Event · this Friday', dist:'600 m', time:'8 min', rating:null, open:null, tags:['student council'], about:'Weekly open mic hosted by the student council, 7 pm at Sheru Circle.', location:'Sheru Circle'},
-  foundersweek:{name:'Founders Week Fair', category:'events', catLabel:'Event · next week', dist:'900 m', time:'11 min', rating:null, open:null, tags:['annual'], about:'Campus-wide stalls, food and performances for Founders Week.', location:'Central lawn'}
-};
-
-let stack = [];
-let currentScreen = 'splash';
-let currentPlaceId = null;
-let currentCategory = null;
-let searchQuery = '';
-
-function showScreen(name){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.querySelector('[data-screen="'+name+'"]').classList.add('active');
-  document.getElementById('frame').scrollTop = 0;
-  currentScreen = name;
-  renderNav(name);
-  if(name === 'routes'){ renderChips(); renderRouteCard(); renderRoutesEyebrow(); }
-  if(name === 'map'){ renderMap(); }
-  if(name === 'place'){ renderPlace(); }
-  if(name === 'catResults'){ renderCatResults(); }
-  if(name === 'search'){ renderSearchState(); }
-}
-
-function go(name){ stack.push(currentScreen); showScreen(name); }
-function goBack(){ const prev = stack.pop() || 'whereto'; showScreen(prev); }
-function navTab(name){ stack = []; showScreen(name); }
-
-function openPlace(id){ currentPlaceId = id; go('place'); }
-function openCategory(id){ currentCategory = id; go('catResults'); }
-
-const NAV_INFO = {
-  whereto:{holder:'navWhereto', active:'home'},
-  search:{holder:'navSearch', active:'home'},
-  catResults:{holder:'navCat', active:'home'},
-  place:{holder:'navPlace', active:'home'},
-  routes:{holder:'navRoutes', active:null},
-  map:{holder:'navMap', active:null},
-  explore:{holder:'navExplore', active:'explore'},
-  profile:{holder:'navProfile', active:'profile'}
-};
-const NAV_HOLDER_IDS = ['navWhereto','navSearch','navCat','navPlace','navRoutes','navMap','navExplore','navProfile'];
-function navBarHTML(active){
-  return '<div class="navbar">'
-    + navItem('home', ICON.home, 'Home', active)
-    + navItem('explore', ICON.compass, 'Explore', active)
-    + navItem('profile', ICON.user, 'Profile', active)
-    + '</div>';
-}
-function navItem(key, icon, label, active){
-  const targetScreen = key==='home' ? 'whereto' : key;
-  const isOn = active===key;
-  return '<div class="navitem'+(isOn?' active':'')+'" onclick="navTab(\''+targetScreen+'\')">'+icon+'<span>'+label+'</span></div>';
-}
-function renderNav(screen){
-  NAV_HOLDER_IDS.forEach(function(id){
-    const el = document.getElementById(id);
-    if(el) el.innerHTML = '';
-  });
-  const info = NAV_INFO[screen];
-  if(!info) return;
-  const el = document.getElementById(info.holder);
-  if(el) el.innerHTML = navBarHTML(info.active);
-}
-
-function routeIntroCard(key){
-  const d = ROUTES[key];
-  return '<div class="card" style="padding:16px; display:flex; align-items:center; gap:14px;">'
-    + '<div style="width:44px;height:44px;border-radius:14px;background:'+d.bg+';display:flex;align-items:center;justify-content:center;color:'+d.accent+';">'+d.icon+'</div>'
-    + '<div style="flex:1;"><div style="font-size:15px;font-weight:700;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.label.toUpperCase()+'</div>'
-    + '<div style="font-size:13px;color:var(--ink-dim);margin-top:2px;">'+d.blurb+'</div></div></div>';
-}
-function onb2Card(key){
-  const d = ROUTES[key];
-  return '<div class="card" style="padding:16px; display:flex; flex-direction:column; gap:8px;">'
-    + '<span class="icon" style="color:'+d.accent+';">'+d.icon+'</span>'
-    + '<div style="font-size:14px;font-weight:600;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.label+'</div></div>';
-}
-function destRow(id, icon){
-  const p = PLACES[id];
-  return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);" onclick="openPlace(\''+id+'\')">'
-   +'<div class="btn-icon" style="width:36px;height:36px;color:var(--ink-faint);">'+icon+'</div>'
-   +'<div style="flex:1;"><div style="font-size:14px;font-weight:600;">'+p.name+'</div><div style="font-size:12px;color:var(--ink-faint);">'+p.catLabel+' · '+p.dist+' · '+p.time+'</div></div>'
-   +'<span style="color:var(--ink-faint);">'+ICON.chevron+'</span></div>';
-}
-function destRowHome(id, icon){
-  const p = PLACES[id];
-  return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);" onclick="openPlace(\''+id+'\')">'
-   +'<div class="btn-icon" style="width:36px;height:36px;color:var(--ink);">'+icon+'</div>'
-   +'<div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--ink);">'+p.name+'</div><div style="font-size:12px;color:var(--ink-faint);">'+p.catLabel+' · '+p.dist+' · '+p.time+'</div></div>'
-   +'<span style="color:var(--ink-faint);">'+ICON.chevron+'</span></div>';
-}
-function catCard(cat){
-  const on = currentCategory===cat.id && currentScreen==='catResults';
-  return '<button class="catcard" onclick="openCategory(\''+cat.id+'\')">'
-   +'<span class="icon" style="color:var(--ink);">'+cat.icon+'</span>'
-   +'<span style="font-size:14px; font-weight:600; font-family:\'Plus Jakarta Sans\',sans-serif;">'+cat.label+'</span></button>';
-}
-function searchResultRow(id){
-  const p = PLACES[id];
-  return '<div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);" onclick="openPlace(\''+id+'\')">'
-   +'<div style="width:36px;height:36px;border-radius:10px;background:#18181B;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);flex-shrink:0;">'+ICON.pin+'</div>'
-   +'<div style="flex:1;"><div style="font-size:14px;font-weight:600;">'+p.name+'</div><div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">'+p.catLabel+' · '+p.dist+' · '+p.time+'</div></div>'
-   +'<span style="color:var(--ink-faint);">'+ICON.chevron+'</span></div>';
-}
-function emptyState(query){
-  return '<div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; padding:40px 20px;">'
-   +'<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="27" cy="27" r="16" stroke="#3a3a40" stroke-width="2.5"/><path d="M38 38l14 14" stroke="#3a3a40" stroke-width="2.5" stroke-linecap="round"/><path d="M20 27a7 7 0 017-7" stroke="#5B5A61" stroke-width="1.8" stroke-linecap="round"/></svg>'
-   +'<div style="font-size:14px; color:var(--ink-dim);">No matches for “'+query+'”.<br>Try a different search.</div></div>';
-}
-
-function filterSearch(q){
-  searchQuery = q;
-  renderSearchState();
-}
-function renderSearchState(){
-  const catSection = document.getElementById('catSection');
-  const label = document.getElementById('resultsLabel');
-  const list = document.getElementById('trendingList');
-  if(searchQuery.trim()===''){
-    catSection.style.display = '';
-    label.textContent = 'Trending';
-    list.innerHTML = ['library','yippe','srishti','ab5','sheru'].map(searchResultRow).join('');
-    return;
+function navTab(screenName) {
+  const activeScreen = document.querySelector('.screen.active');
+  if(activeScreen) activeScreen.classList.remove('active');
+  
+  const target = document.querySelector(`.screen[data-screen="${screenName}"]`);
+  if(target) {
+    target.classList.add('active');
+    target.scrollTop = 0;
   }
-  catSection.style.display = 'none';
-  label.textContent = 'Results';
-  const q = searchQuery.toLowerCase();
-  const matches = Object.keys(PLACES).filter(function(id){ return PLACES[id].name.toLowerCase().indexOf(q) !== -1; });
-  list.innerHTML = matches.length ? matches.map(searchResultRow).join('') : emptyState(searchQuery);
+  screenHistory.push(screenName);
 }
 
-function renderCatResults(){
-  const cat = CATEGORIES.find(function(c){return c.id===currentCategory;});
-  document.getElementById('catTitle').textContent = cat ? cat.label : 'Category';
-  const matches = Object.keys(PLACES).filter(function(id){ return PLACES[id].category===currentCategory; });
-  const listEl = document.getElementById('catResultsList');
-  listEl.innerHTML = matches.length ? matches.map(searchResultRow).join('') : emptyState(cat ? cat.label : '');
+function go(screenName) {
+  navTab(screenName);
 }
 
-function heroGradient(id){
-  const grads = {
-    food:'linear-gradient(160deg,#241407,#151517)', cafes:'linear-gradient(160deg,#241407,#0E1F16)',
-    study:'linear-gradient(160deg,#0C1626,#151517)', sports:'linear-gradient(160deg,#1D0F06,#151517)',
-    nature:'linear-gradient(160deg,#0E1F16,#08160F)', buildings:'linear-gradient(160deg,#151517,#0C1626)',
-    shopping:'linear-gradient(160deg,#151517,#1D0F06)', events:'linear-gradient(160deg,#0C1626,#1D0F06)'
-  };
-  return grads[PLACES[id].category] || 'linear-gradient(160deg,#151517,#0C1626)';
-}
-
-function renderPlace(){
-  const p = PLACES[currentPlaceId];
-  if(!p) return;
-  const hero = document.getElementById('placeHero');
-  hero.style.background = heroGradient(currentPlaceId);
-  const iconMap = {food:ICON.food, cafes:ICON.cafe, study:ICON.book, sports:ICON.trophy, nature:ICON.tree, buildings:ICON.building, shopping:ICON.bag, events:ICON.ticket};
-  const existingIconSlot = hero.querySelector('.hero-icon-slot');
-  if(existingIconSlot) existingIconSlot.remove();
-  const slot = document.createElement('div');
-  slot.className = 'hero-icon-slot';
-  slot.style.cssText = 'position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.5;';
-  slot.innerHTML = '<span style="transform:scale(2.6); color:var(--ink);">'+(iconMap[p.category]||ICON.pin)+'</span>';
-  hero.appendChild(slot);
-  document.getElementById('placeBackBtn').innerHTML = ICON.back;
-
-  const ratingBit = p.rating ? '<span style="color:var(--ink);">★ '+p.rating+'</span><span>·</span>' : '';
-  const openBit = p.open ? '<span style="color:var(--scenic);">'+p.open+'</span>' : '';
-  document.getElementById('placeBody').innerHTML =
-    '<div class="disp" style="font-size:24px;">'+p.name+'</div>'
-    +'<div style="display:flex; align-items:center; gap:8px; margin-top:6px; font-size:13px; color:var(--ink-dim); flex-wrap:wrap;">'
-    + ratingBit + '<span>'+p.dist+' away</span><span>·</span>'+openBit+'</div>'
-    +'<div style="display:flex; gap:8px; margin:16px 0; flex-wrap:wrap;">'
-    + p.tags.map(function(t){return '<span style="background:var(--surface2); border-radius:999px; padding:6px 14px; font-size:12px; color:var(--ink-dim);">'+t+'</span>';}).join('')
-    +'</div>'
-    +'<div style="height:1px; background:var(--line); margin:20px 0;"></div>'
-    +'<div class="eyebrow">About</div>'
-    +'<div style="font-size:14px; color:var(--ink-dim); margin-top:8px; line-height:1.5;">'+p.about+'</div>'
-    +'<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px;">'
-    +'<div class="card" style="padding:14px;"><div style="font-size:12px; color:var(--ink-faint);">Location</div><div style="font-size:13px; margin-top:4px; line-height:1.4;">'+p.location+'</div></div>'
-    +'<div class="card" style="padding:14px;"><div style="font-size:12px; color:var(--ink-faint);">Walking time</div><div style="font-size:13px; margin-top:4px; line-height:1.4;">'+p.time+'</div></div>'
-    +'</div>';
-}
-
-function renderRoutesEyebrow(){
-  const p = PLACES[currentPlaceId];
-  document.getElementById('routesEyebrow').textContent = 'Navigating to ' + (p ? p.name : '—');
-  document.getElementById('routesBackBtn').innerHTML = ICON.back;
-}
-
-function renderChips(){
-  const row = document.getElementById('chipRow');
-  row.innerHTML = Object.keys(ROUTES).map(function(k){
-    const d = ROUTES[k];
-    const active = k === selectedRoute;
-    return '<button onclick="selectRoute(\''+k+'\')" class="chip'+(active?' on':'')+'" style="'+(active?'background:'+d.accent+';':'')+'">'+d.label+'</button>';
-  }).join('');
-}
-
-let selectedRoute = 'fastest';
-function renderRouteCard(){
-  const d = ROUTES[selectedRoute];
-  const c = document.getElementById('routeCard');
-  c.innerHTML = '<div class="card" style="padding:22px;border:1px solid '+d.accent+';">'
-    +'<div style="display:flex;align-items:center;gap:12px;">'
-    +'<div style="width:40px;height:40px;border-radius:12px;background:'+d.bg+';display:flex;align-items:center;justify-content:center;color:'+d.accent+';flex-shrink:0;">'+d.icon+'</div>'
-    +'<div style="flex:1;"><div style="font-size:17px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.label.toUpperCase()+'</div>'
-    +'<div style="font-size:13px;color:'+d.accent+';margin-top:2px;">'+d.tagline+'</div></div></div>'
-    +'<div style="margin:18px 0 16px;">'
-    +'<div style="padding:10px 0;"><div class="eyebrow" style="font-size:10px;">Time</div><div style="font-size:22px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;margin-top:2px;">'+d.eta+'</div></div>'
-    +'<div style="height:1px;background:var(--line);"></div>'
-    +'<div style="padding:10px 0;"><div class="eyebrow" style="font-size:10px;">Distance</div><div style="font-size:22px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;margin-top:2px;">'+d.dist+'</div></div>'
-    +'<div style="height:1px;background:var(--line);"></div>'
-    +'<div style="padding:10px 0;"><div class="eyebrow" style="font-size:10px;">Steps</div><div style="font-size:22px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;margin-top:2px;">'+d.steps+'</div></div>'
-    +'</div>'
-    +'<div style="height:6px;border-radius:999px;background:#232227;overflow:hidden;margin-bottom:8px;"><div style="height:100%;width:'+d.pct+'%;background:'+d.accent+';border-radius:999px;"></div></div>'
-    +'<div style="font-size:11px;color:var(--ink-faint);">relative effort</div>'
-    +'</div>';
-}
-function selectRoute(k){ selectedRoute = k; renderChips(); renderRouteCard(); }
-
-function routePathSVG(key){
-  const paths = {
-    fastest:'M280 60 L280 130 L200 130 L200 240',
-    fitness:'M280 65 L280 135 L110 135 L110 245',
-    scenic:'M280 62 Q170 90 150 165 Q130 220 200 245',
-    rain:'M280 60 L200 60 L200 135 L150 135 L150 245'
-  };
-  const varName = key==='fastest'?'--fastest':key==='fitness'?'--fitness':key==='scenic'?'--scenic':'--rain';
-  const accent = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  let tiles = '';
-  for(let i=0;i<24;i++){
-    const x=(i%6)*70, y=Math.floor(i/6)*80;
-    tiles += '<rect x="'+x+'" y="'+y+'" width="54" height="60" rx="6" fill="#161618"/>';
+function goBack() {
+  if (screenHistory.length > 1) {
+    screenHistory.pop();
+    const prev = screenHistory[screenHistory.length - 1];
+    const activeScreen = document.querySelector('.screen.active');
+    if(activeScreen) activeScreen.classList.remove('active');
+    
+    const target = document.querySelector(`.screen[data-screen="${prev}"]`);
+    if(target) target.classList.add('active');
   }
-  return '<svg width="402" height="290" viewBox="0 0 402 290" style="position:absolute;inset:0;">'
-   +'<g opacity="0.35">'+tiles+'</g>'
-   +'<path d="'+paths[key]+'" stroke="'+accent+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-   +'<circle cx="280" cy="60" r="8" fill="#0B0B0D" stroke="#E24B4A" stroke-width="3"/>'
-   +'<circle cx="200" cy="245" r="7" fill="'+accent+'" opacity="0.5"/>'
-   +'<circle cx="200" cy="245" r="4" fill="'+accent+'"/>'
-   +'</svg>';
 }
 
-function renderMap(){
-  const d = ROUTES[selectedRoute];
-  const p = PLACES[currentPlaceId];
-  const root = document.getElementById('mapRoot');
-  root.style.background = d.bg;
-  const canvas = document.getElementById('mapCanvas');
-  canvas.style.background = d.bg;
-  canvas.innerHTML = routePathSVG(selectedRoute)
-    + '<div style="position:absolute; top:56px; left:24px; right:24px; display:flex; align-items:center; gap:10px;">'
-    + '<button class="btn-icon" style="background:rgba(0,0,0,.35);" onclick="goBack()">'+ICON.close+'</button>'
-    + '<div style="background:rgba(0,0,0,.35); border-radius:999px; padding:10px 16px; display:flex; align-items:center; gap:8px;">'
-    + '<span style="color:'+d.accent+';display:flex;">'+d.icon+'</span><span style="font-size:14px;font-weight:700;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.label+' route</span></div>'
-    + '</div>';
-
-  let listHTML = '';
-  if(d.items){
-    listHTML = '<div class="card" style="padding:18px; margin-top:14px;">'
-      +'<div class="eyebrow" style="margin-bottom:12px;">'+d.listTitle+'</div>'
-      + d.items.map(function(it){return '<div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--line);"><span>'+it[0]+'</span><span style="color:var(--ink-faint);">'+it[1]+'</span></div>';}).join('')
-      + '</div>';
-  } else {
-    listHTML = '<div class="card" style="padding:18px; margin-top:14px; font-size:13px; color:var(--ink-dim); line-height:1.5;">'+d.note+'</div>';
-  }
-  if(d.progress){
-    listHTML += '<div class="card" style="padding:18px; margin-top:14px;">'
-      +'<div class="eyebrow" style="margin-bottom:10px;">Step goal</div>'
-      +'<div style="display:flex; align-items:baseline; gap:6px; margin-bottom:10px;"><span style="font-size:22px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.progress.now.toLocaleString()+'</span><span style="font-size:12px;color:var(--ink-faint);">/ '+d.progress.goal.toLocaleString()+'</span></div>'
-      +'<div style="height:6px;border-radius:999px;background:#232227;overflow:hidden;"><div style="height:100%;width:'+Math.round(d.progress.now/d.progress.goal*100)+'%;background:'+d.accent+';border-radius:999px;"></div></div>'
-      +'</div>';
-  }
-  if(d.haptic){
-    listHTML += '<div class="card" style="padding:18px; margin-top:14px; font-size:13px; color:var(--ink-dim); line-height:1.5;">'
-      +'<div class="eyebrow" style="margin-bottom:8px;">Haptic turns</div>Your phone buzzes left or right for each turn, so you can keep your eyes up and stay dry.</div>';
-  }
-
-  document.getElementById('mapDetails').innerHTML =
-    '<div class="card" style="padding:16px; display:flex; align-items:center; gap:14px; margin-bottom:14px;">'
-    + '<div class="btn-icon" style="background:'+d.accent+'; color:'+d.bg+';">'
-    + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 4v14M12 4l-6 6M12 4l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
-    + '<div><div style="font-size:14px;font-weight:600;">Turn right near AB1 building</div><div style="font-size:12px;color:var(--ink-faint);">in 200 m</div></div></div>'
-    + '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">'
-    + '<div class="card" style="padding:14px; text-align:center;"><div style="font-size:18px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.eta+'</div><div style="font-size:11px;color:var(--ink-faint);margin-top:2px;">ETA</div></div>'
-    + '<div class="card" style="padding:14px; text-align:center;"><div style="font-size:18px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.dist+'</div><div style="font-size:11px;color:var(--ink-faint);margin-top:2px;">left</div></div>'
-    + '<div class="card" style="padding:14px; text-align:center;"><div style="font-size:18px;font-weight:800;font-family:\'Plus Jakarta Sans\',sans-serif;">'+d.steps+'</div><div style="font-size:11px;color:var(--ink-faint);margin-top:2px;">steps</div></div>'
-    + '</div>'
-    + '<div class="card" style="padding:14px; display:flex; align-items:center; gap:12px;">'
-    + '<div class="btn-icon" style="width:32px;height:32px;background:'+d.accent+';color:'+d.bg+';">'+ICON.play+'</div>'
-    + '<div><div class="eyebrow" style="margin-bottom:2px;">Now playing</div><div style="font-size:13px;">'+d.song+'</div></div></div>'
-    + listHTML;
+function populateIcons() {
+  document.querySelectorAll('#wtSearchIcon, #searchIcon1').forEach(el => el.innerHTML = ICON.search);
+  document.querySelectorAll('#searchMicIcon').forEach(el => el.innerHTML = ICON.mic);
+  document.querySelectorAll('#searchBackBtn, #catBackBtn, #placeBackBtn, #routesBackBtn, #arBackIcon').forEach(el => el.innerHTML = ICON.back);
+  document.querySelectorAll('#profileAvatarIcon').forEach(el => el.innerHTML = ICON.user);
+  document.querySelectorAll('#profilePrefIcon').forEach(el => el.innerHTML = ICON.leaf);
+  document.querySelectorAll('#s1, #s2, #s3').forEach(el => el.innerHTML = ICON.chevron);
 }
 
-function init(){
-  document.getElementById('onb2Grid').innerHTML = onb2Card('fastest')+onb2Card('fitness')+onb2Card('scenic')+onb2Card('rain');
-  document.getElementById('welcomeRoutes').innerHTML = routeIntroCard('fastest')+routeIntroCard('fitness')+routeIntroCard('scenic')+routeIntroCard('rain');
-  document.getElementById('wtSearchIcon').innerHTML = ICON.search;
-  document.getElementById('recentList').innerHTML = destRowHome('library', ICON.pin) + destRowHome('yippe', ICON.pin);
-  document.getElementById('favList').innerHTML = destRow('ab1', ICON.star) + destRow('sheru', ICON.star);
-  document.getElementById('suggestedList').innerHTML = destRowHome('hatti', ICON.pin) + destRowHome('arena', ICON.pin);
-  document.getElementById('searchBackBtn').innerHTML = ICON.back;
-  document.getElementById('searchIcon1').innerHTML = ICON.search;
-  document.getElementById('searchMicIcon').innerHTML = ICON.mic;
-  document.getElementById('catGrid').innerHTML = CATEGORIES.map(catCard).join('');
-  document.getElementById('catBackBtn').innerHTML = ICON.back;
-  document.getElementById('arBackIcon').innerHTML = ICON.close;
-  document.getElementById('profileAvatarIcon').innerHTML = ICON.user;
-  document.getElementById('profilePrefIcon').innerHTML = ICON.leaf;
-  document.getElementById('profileFav').innerHTML = destRow('ab1', ICON.star) + destRow('sheru', ICON.star);
-  document.getElementById('profileRoutes').innerHTML =
-    '<div class="card" style="padding:14px; display:flex; align-items:center; gap:12px;"><span style="color:var(--scenic);">'+ICON.leaf+'</span><div style="flex:1;"><div style="font-size:13px; font-weight:600;">Scenic to Yippe Café</div><div style="font-size:12px; color:var(--ink-faint);">Yesterday</div></div></div>'
-    +'<div class="card" style="padding:14px; display:flex; align-items:center; gap:12px;"><span style="color:var(--fastest);">'+ICON.bolt+'</span><div style="flex:1;"><div style="font-size:13px; font-weight:600;">Fastest to Library</div><div style="font-size:12px; color:var(--ink-faint);">2 days ago</div></div></div>';
-  ['s1','s2','s3'].forEach(function(id){ document.getElementById(id).innerHTML = ICON.chevron; });
-  renderSearchState();
-  setTimeout(function(){
-    if(currentScreen === 'splash'){ navTab('onb1'); }
-  }, 2600);
-}
-init();
+document.addEventListener('DOMContentLoaded', () => {
+  populateIcons();
+});
 </script>
 </body>
 </html>
